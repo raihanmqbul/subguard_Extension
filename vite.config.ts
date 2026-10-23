@@ -1,22 +1,17 @@
 import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
-import webExtension from 'vite-plugin-web-extension';
+import { resolve } from 'node:path';
 
 export default defineConfig({
-  plugins: [
-    react(),
-    webExtension({
-      manifest: 'manifest.json',
-      additionalInputs: [
-        'src/sidepanel/index.html',
-        'src/popup/index.html',
-        'src/onboarding/index.html',
-      ],
-    }),
-  ],
-  resolve: {
-    alias: {
-      '@': '/src',
+  root: '.',
+  build: {
+    outDir: 'dist',
+    emptyOutDir: true,
+    rollupOptions: {
+      input: {
+        index: resolve(__dirname, 'index.html'),
+        privacy: resolve(__dirname, 'privacy.html'),
+        terms: resolve(__dirname, 'terms.html'),
+      },
     },
   },
 });
