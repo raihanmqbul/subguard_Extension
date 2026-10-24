@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "CoolingOff - Impulse Purchase Blocker",
+  "short_name": "CoolingOff",
+  "version": "1.0.0",
+  "description": "Stop impulse buying. Adds a Cool off button next to Buy and Add to cart, then asks: buy it or bury it?",
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications"
+  ],
+  "action": {
+    "default_title": "CoolingOff",
+    "default_popup": "src/popup/index.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_ui": {
+    "page": "src/options/index.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "homepage_url": "https://subguard.calmbraintools.com/",
+  "minimum_chrome_version": "110"
+}
